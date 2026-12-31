@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*/.env
+*/.env.local
+*/.env.*.local
+
+# Build outputs
+dist/
+build/
+*/dist/
+*/build/
+
+# Uploads (private local storage)
+server/uploads/
+uploads/
+
+# Logs & coverage
+*.log
+npm-debug.log*
+coverage/
+*/coverage/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
