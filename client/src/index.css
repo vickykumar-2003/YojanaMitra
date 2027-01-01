@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+}
+
+/* High-contrast accessibility mode */
+.high-contrast {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.high-contrast section,
+.high-contrast header,
+.high-contrast footer,
+.high-contrast .hc-surface {
+  background-color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+.high-contrast .hc-muted {
+  color: #0f172a !important;
+}
+
+.high-contrast a:focus-visible,
+.high-contrast button:focus-visible,
+.high-contrast input:focus-visible,
+.high-contrast select:focus-visible {
+  outline: 3px solid #1e3a8a !important;
+  outline-offset: 2px;
+}

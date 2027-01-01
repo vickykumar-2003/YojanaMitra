@@ -1,150 +1,211 @@
+import { Contrast, LogIn, LogOut, Search, ShieldCheck, UserPlus } from 'lucide-react';
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
-export function Navbar() {
+export function Navbar({ onSearch }) {
   const { isAuthenticated, user, logout } = useAuth();
-  const { language, toggleLanguage, t } = useLanguage();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const {
+    language,
+    setLanguage,
+    fontScale,
+    setFontScale,
+    highContrast,
+    toggleHighContrast,
+    t,
+  } = useLanguage();
+  const [query, setQuery] = useState('');
   const navigate = useNavigate();
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (onSearch) {
+      onSearch(query);
+    } else {
+      navigate('/');
+    }
+  };
 
   const handleLogout = () => {
     logout();
-    setMenuOpen(false);
     navigate('/login');
   };
 
-  const navLinkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-      isActive
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-    }`;
-
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
-      >
-        <Link to="/" className="flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-            YM
+    <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        {/* Left: Emblem + Bilingual Brand */}
+        <Link
+          to="/"
+          className="flex min-h-[48px] items-center gap-3 rounded-lg px-1 focus:outline-none focus:ring-2 focus:ring-[#16A34A]"
+        >
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A8A] text-white shadow-sm">
+            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </span>
-          <span className="text-lg font-bold tracking-tight text-slate-900">{t.brand}</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-extrabold tracking-tight text-[#0F172A]">
+              {t.brandEn} <span className="text-[#1E3A8A]">|</span> {t.brandHi}
+            </span>
+            <span className="hc-muted block text-xs font-medium text-[#475569]">{t.tagline}</span>
+          </span>
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-2 md:flex">
-          <NavLink to="/" end className={navLinkClass}>
-            {t.navHome}
-          </NavLink>
-          {isAuthenticated && (
-            <NavLink to="/dashboard" className={navLinkClass}>
-              {t.navDashboard}
-            </NavLink>
-          )}
-          {!isAuthenticated ? (
-            <>
-              <NavLink to="/login" className={navLinkClass}>
-                {t.navLogin}
-              </NavLink>
-              <NavLink
-                to="/register"
-                className="rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+        {/* Center: Search Input */}
+        <form
+          onSubmit={handleSearchSubmit}
+          role="search"
+          className="order-3 flex w-full items-center lg:order-2 lg:max-w-md lg:flex-1"
+        >
+          <div className="relative flex w-full items-center">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
+              className="min-h-[48px] w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] pl-5 pr-14 text-base text-[#0F172A] placeholder:text-[#475569] focus:border-[#16A34A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20"
+            />
+            <button
+              type="submit"
+              aria-label={t.searchBtn}
+              className="absolute right-1.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#16A34A] text-white hover:bg-[#15803D] transition-colors"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </form>
+
+        {/* Right: Language Switcher, Font Resizer, High Contrast & Auth */}
+        <div className="order-2 flex flex-wrap items-center gap-2 lg:order-3">
+          {/* Pill Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex min-h-[48px] items-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setLanguage('hi')}
+              aria-pressed={language === 'hi'}
+              className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold transition-colors ${
+                language === 'hi'
+                  ? 'bg-[#16A34A] text-white shadow-sm'
+                  : 'text-[#0F172A] hover:bg-white'
+              }`}
+            >
+              हिंदी
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              aria-pressed={language === 'en'}
+              className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold transition-colors ${
+                language === 'en'
+                  ? 'bg-[#16A34A] text-white shadow-sm'
+                  : 'text-[#0F172A] hover:bg-white'
+              }`}
+            >
+              English
+            </button>
+          </div>
+
+          {/* Font Resizer: A- | A | A+ */}
+          <div
+            role="group"
+            aria-label="Font size controls"
+            className="hidden min-h-[48px] items-center rounded-lg border border-[#E2E8F0] bg-white px-1 sm:inline-flex"
+          >
+            <button
+              type="button"
+              onClick={() => setFontScale('sm')}
+              aria-label="Decrease font size"
+              aria-pressed={fontScale === 'sm'}
+              className={`min-h-[40px] min-w-[36px] rounded px-2 text-sm font-bold ${
+                fontScale === 'sm' ? 'bg-[#1E3A8A] text-white' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+              }`}
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              onClick={() => setFontScale('md')}
+              aria-label="Default font size"
+              aria-pressed={fontScale === 'md'}
+              className={`min-h-[40px] min-w-[36px] rounded px-2 text-base font-bold ${
+                fontScale === 'md' ? 'bg-[#1E3A8A] text-white' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+              }`}
+            >
+              A
+            </button>
+            <button
+              type="button"
+              onClick={() => setFontScale('lg')}
+              aria-label="Increase font size"
+              aria-pressed={fontScale === 'lg'}
+              className={`min-h-[40px] min-w-[36px] rounded px-2 text-lg font-bold ${
+                fontScale === 'lg' ? 'bg-[#1E3A8A] text-white' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+              }`}
+            >
+              A+
+            </button>
+          </div>
+
+          {/* High Contrast Toggle */}
+          <button
+            type="button"
+            onClick={toggleHighContrast}
+            aria-pressed={highContrast}
+            aria-label={t.contrastLabel}
+            title={t.contrastLabel}
+            className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors ${
+              highContrast
+                ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC]'
+            }`}
+          >
+            <Contrast className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          {/* Auth actions */}
+          {isAuthenticated ? (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/dashboard"
+                className="inline-flex min-h-[48px] items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E3A8A] hover:bg-slate-100"
               >
-                {t.navRegister}
-              </NavLink>
-            </>
-          ) : (
-            <div className="flex items-center gap-3 pl-2">
-              <span className="text-sm text-slate-600">{user?.name}</span>
+                {user?.name?.split(' ')[0] || t.navDashboard}
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                aria-label={t.navLogout}
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
               >
-                {t.navLogout}
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden xl:inline">{t.navLogout}</span>
               </button>
             </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/login"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3.5 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{t.navLogin}</span>
+              </Link>
+              <Link
+                to="/register"
+                className="hidden min-h-[48px] items-center gap-1.5 rounded-lg bg-[#1E3A8A] px-3.5 text-sm font-semibold text-white hover:bg-blue-900 sm:inline-flex"
+              >
+                <UserPlus className="h-4 w-4" aria-hidden="true" />
+                <span>{t.navRegister}</span>
+              </Link>
+            </div>
           )}
-
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label="Toggle language between English and Hindi"
-            className="ml-2 rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
-          >
-            {language === 'en' ? 'EN / हिं' : 'हिं / EN'}
-          </button>
         </div>
-
-        {/* Mobile menu button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label="Toggle language"
-            className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-          >
-            {language === 'en' ? 'EN / हिं' : 'हिं / EN'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            className="rounded-md border border-slate-300 p-2 text-slate-700 hover:bg-slate-100"
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
-          <div className="flex flex-col gap-2">
-            <NavLink to="/" end className={navLinkClass} onClick={() => setMenuOpen(false)}>
-              {t.navHome}
-            </NavLink>
-            {isAuthenticated ? (
-              <>
-                <NavLink to="/dashboard" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                  {t.navDashboard}
-                </NavLink>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="rounded-md border border-slate-300 px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  {t.navLogout}
-                </button>
-              </>
-            ) : (
-              <>
-                <NavLink to="/login" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                  {t.navLogin}
-                </NavLink>
-                <NavLink
-                  to="/register"
-                  className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t.navRegister}
-                </NavLink>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+      </div>
     </header>
   );
 }
