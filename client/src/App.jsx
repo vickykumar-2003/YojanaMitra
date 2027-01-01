@@ -4,10 +4,14 @@ import { Navbar } from './components/Navbar.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider, useLanguage } from './context/LanguageContext.jsx';
+import { AdminDashboard } from './pages/AdminDashboard.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
+import { FamilyProfiles } from './pages/FamilyProfiles.jsx';
 import { Home } from './pages/Home.jsx';
 import { Login } from './pages/Login.jsx';
 import { Register } from './pages/Register.jsx';
+import { SchemeDetail } from './pages/SchemeDetail.jsx';
+import { Schemes } from './pages/Schemes.jsx';
 
 function AppShell() {
   const { highContrast } = useLanguage();
@@ -27,6 +31,8 @@ function AppShell() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home searchQuery={searchQuery} />} />
+          <Route path="/schemes" element={<Schemes />} />
+          <Route path="/schemes/:id" element={<SchemeDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route
@@ -34,6 +40,22 @@ function AppShell() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/family-profiles"
+            element={
+              <ProtectedRoute>
+                <FamilyProfiles />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />

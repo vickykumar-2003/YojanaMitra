@@ -47,8 +47,25 @@ export function Dashboard() {
           </div>
         </dl>
 
-        <div className="mt-8 rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-          <p className="hc-muted text-base text-[#475569]">{t.emptyDashboardNote}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <Link
+            to="/family-profiles"
+            className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-shadow hover:border-[#16A34A] hover:shadow-md"
+          >
+            <h2 className="text-lg font-bold text-[#0F172A]">Family Profiles →</h2>
+            <p className="hc-muted mt-1 text-sm text-[#475569]">
+              Manage profiles for yourself, parents, and grandparents.
+            </p>
+          </Link>
+          <Link
+            to="/schemes"
+            className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-shadow hover:border-[#16A34A] hover:shadow-md"
+          >
+            <h2 className="text-lg font-bold text-[#0F172A]">Explore Schemes →</h2>
+            <p className="hc-muted mt-1 text-sm text-[#475569]">
+              Search and filter published government schemes.
+            </p>
+          </Link>
         </div>
       </div>
     </section>

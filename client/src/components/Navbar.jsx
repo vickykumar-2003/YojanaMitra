@@ -167,9 +167,29 @@ export function Navbar({ onSearch }) {
             <Contrast className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Auth actions */}
+          {/* Auth & navigation actions */}
+          <Link
+            to="/schemes"
+            className="inline-flex min-h-[48px] items-center rounded-lg px-3 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+          >
+            {language === 'hi' ? 'योजनाएं' : 'Schemes'}
+          </Link>
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
+              <Link
+                to="/family-profiles"
+                className="hidden min-h-[48px] items-center rounded-lg px-3 text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC] sm:inline-flex"
+              >
+                {language === 'hi' ? 'परिवार' : 'Family'}
+              </Link>
+              {(user?.role === 'admin' || user?.role === 'superadmin') && (
+                <Link
+                  to="/admin"
+                  className="inline-flex min-h-[48px] items-center rounded-lg bg-amber-50 px-3 text-sm font-bold text-amber-900 hover:bg-amber-100"
+                >
+                  Admin
+                </Link>
+              )}
               <Link
                 to="/dashboard"
                 className="inline-flex min-h-[48px] items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E3A8A] hover:bg-slate-100"

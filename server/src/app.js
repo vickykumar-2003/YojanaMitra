@@ -5,7 +5,9 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 import authRoutes from './routes/auth.routes.js';
+import familyRoutes from './routes/family.routes.js';
 import healthRoutes from './routes/health.routes.js';
+import schemeRoutes from './routes/scheme.routes.js';
 import { ApiError } from './utils/ApiError.js';
 
 const app = express();
@@ -39,6 +41,8 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/schemes', schemeRoutes);
+app.use('/api/v1/family-members', familyRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
